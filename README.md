@@ -220,7 +220,7 @@ Rebuild the image after making changes: `docker build -t local/opencode-sandbox 
 Modify the `FROM` line or `OPENCODE_VERSION` environment variable in the [Dockerfile](./Dockerfile):
 
 ```dockerfile
-ENV OPENCODE_VERSION=1.20.0  # Update to your desired version
+ENV OPENCODE_VERSION=2.4.5  # Update to your desired version
 ```
 
 ### Run offline or with restricted network

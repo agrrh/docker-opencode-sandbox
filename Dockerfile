@@ -62,7 +62,7 @@ RUN apt-get clean \
 USER 1000
 
 ENV PATH="${PATH}:/home/opencode/n/bin"
-ENV OPENCODE_VERSION=2.2.5
+ENV OPENCODE_VERSION=2.4.5
 
 WORKDIR /home/opencode
 
