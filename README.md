@@ -126,7 +126,7 @@ Pass a task to run opencode in one-shot mode (`opencode run "..."`) instead of s
 
 The task runs with `opencode run --auto --thinking` using the selected default model. Set `OPENCODE_SANDBOX_DEFAULT_PROVIDER` and `OPENCODE_SANDBOX_DEFAULT_MODEL` to pick the model non-interactively.
 
-Without an argument, the launcher starts the interactive `opencode --auto` session as before.
+Without an argument, the launcher starts the interactive `opencode --auto --model <provider>/<model>` session.
 
 ### Passing environment variables
 

@@ -4,7 +4,7 @@ set -euo pipefail
 CWD="$(pwd)"
 
 EDITOR="${OPENCODE_SANDBOX_EDITOR:-vim}"
-ENV_VARS="${OPENCODE_SANDBOX_ENV_VARS:-OPENAI_API_KEY}"
+ENV_VARS="${OPENCODE_SANDBOX_ENV_VARS:-OPENAI_API_KEY DEFAULT_PROVIDER DEFAULT_MODEL}"
 DEFAULT_PROVIDER="${OPENCODE_SANDBOX_DEFAULT_PROVIDER:-}"
 DEFAULT_MODEL="${OPENCODE_SANDBOX_DEFAULT_MODEL:-}"
 
@@ -102,7 +102,7 @@ done
 # With a task, opencode runs it and exits (non-interactive,
 # `opencode run "..."`). Without one, opencode starts interactive
 # --auto mode (the default CMD in the Dockerfile).
-RUN_ARGS=("opencode" "--auto")
+RUN_ARGS=("opencode" "--auto" "--model" "${DEFAULT_PROVIDER}/${DEFAULT_MODEL}")
 if [[ "$#" -gt 0 ]]; then
   RUN_ARGS=("opencode" "run" "--auto" "--thinking" "--model" "${DEFAULT_PROVIDER}/${DEFAULT_MODEL}" "$*")
   echo "Running opencode in task mode: $*" >&2
@@ -125,9 +125,8 @@ docker run --rm -ti --name ${CONTAINER_NAME} \
   -v "${CONTAINER_NAME}-state:/home/opencode/.local/state/opencode" \
   -v "${EDITOR_HOST_PATH}:/usr/bin/${EDITOR_BASENAME}:ro" \
   -v "$(pwd)":/work \
-  local/opencode-sandbox
-  /bin/bash -c \
-    cp -r /tmp/state-opencode/* /home/opencode/.local/state/opencode/; \
-    ${RUN_ARGS[@]+"${RUN_ARGS[@]}"}
+  local/opencode-sandbox \
+  /bin/bash -c "cp -r /tmp/state-opencode/* /home/opencode/.local/state/opencode/ 2>/dev/null || true; \
+    ${RUN_ARGS[@]+"${RUN_ARGS[@]}"}"
 
 docker volume rm "${CONTAINER_NAME}-state"
