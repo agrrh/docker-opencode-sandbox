@@ -78,7 +78,7 @@ export OPENCODE_SANDBOX_ENV_VARS="OPENAI_API_KEY"
 
 | Variable | Default | Needed for | Description |
 | --- | --- | --- | --- |
-| `OPENCODE_SANDBOX_ENV_VARS` | `OPENAI_API_KEY` | **Required** | Space-separated list of host env var names to forward into the sandbox (by name only). Forward your API key here so opencode can authenticate. |
+| `OPENCODE_SANDBOX_ENV_VARS` | `TZ OPENAI_API_KEY ...` | **Required** | Space-separated list of host env var names to forward into the sandbox (by name only). Forward your API key here so opencode can authenticate. |
 | `OPENCODE_SANDBOX_EDITOR` | `vim` | Recommended | Host editor binary to mount read-only into the container. |
 | `OPENCODE_SANDBOX_DEFAULT_PROVIDER` | *(prompt)* | Optional | Default model provider; set it to skip the fzf picker on launch. |
 | `OPENCODE_SANDBOX_DEFAULT_MODEL` | *(prompt)* | Optional | Default model; set it to skip the fzf picker on launch. |
@@ -135,7 +135,7 @@ The launcher forwards host environment variables into the container **by name**,
 By default it forwards `OPENAI_API_KEY` for backwards compatibility. To forward any number of variables, list their names — space-separated — in `OPENCODE_SANDBOX_ENV_VARS`:
 
 ```bash
-OPENCODE_SANDBOX_ENV_VARS="OPENAI_API_KEY ANTHROPIC_API_KEY" \
+OPENCODE_SANDBOX_ENV_VARS="TZ OPENAI_API_KEY ..." \
   ./opencode-sandbox.sh
 ```
 
@@ -153,7 +153,7 @@ All launcher behaviour is controlled through environment variables:
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `OPENCODE_SANDBOX_ENV_VARS` | `OPENAI_API_KEY` | Space-separated list of host env var names to forward into the sandbox (by name only). |
+| `OPENCODE_SANDBOX_ENV_VARS` | `TZ OPENAI_API_KEY ...` | Space-separated list of host env var names to forward into the sandbox (by name only). |
 | `OPENCODE_SANDBOX_EDITOR` | `vim` | Host editor binary to mount read-only at `/usr/bin/<name>` inside the container. |
 | `OPENCODE_SANDBOX_DEFAULT_PROVIDER` | *(prompt)* | Default model provider. If empty, an fzf picker lets you choose one. |
 | `OPENCODE_SANDBOX_DEFAULT_MODEL` | *(prompt)* | Default model. If empty, an fzf picker lets you choose one. |
